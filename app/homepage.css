@@ -437,7 +437,7 @@ a.homepage-story:hover {
 
 .homepage-about-image img {
   object-fit: cover;
-  object-position: 50% 42%;
+  object-position: 50% 8%;
 }
 
 .homepage-about-copy > p:not(.homepage-kicker) {
