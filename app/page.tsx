@@ -256,8 +256,8 @@ export default function Home() {
         <div className="homepage-container homepage-about-grid">
           <div className="homepage-about-image">
             <Image
-              src="/brand/simran-study-hands-together.png"
-              alt="Simran Sahota in his study"
+              src={site.adviserPortrait}
+              alt="Simran Sahota"
               fill
               sizes="(max-width: 740px) 92vw, (max-width: 1200px) 47vw, 530px"
             />
