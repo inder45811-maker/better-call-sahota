@@ -24,7 +24,7 @@ export const legalPages: Record<
       },
       {
         title: 'Website usage statistics',
-        text: 'We use Vercel Web Analytics to understand visitor numbers, page views and referring websites so we can improve the site. This is separate from your enquiry. You can turn off website analytics on our Cookies & Analytics page.',
+        text: 'We use Vercel Web Analytics for cookie-free usage statistics. With your consent, we also use Google Analytics to measure visits, pages viewed, referring websites and successful review requests. Google Analytics uses first-party cookies with a six-month lifetime; advertising features are disabled. We do not send names, contact details, form answers or calculator figures to analytics providers, and remove query strings and fragments from measured page URLs. Google may process usage information on servers outside the UK. You can refuse or withdraw Google Analytics consent and turn off website analytics on our Cookies & Analytics page.',
       },
       {
         title: 'Retention and access',
@@ -46,7 +46,7 @@ export const legalPages: Record<
     sections: [
       {
         title: 'Essential website cookies',
-        text: 'This website is built with a privacy-first approach. We do not use third-party tracking pixels, invasive cross-site advertising cookies, or persistent marketing trackers. Essential cookies may be deployed solely by the hosting infrastructure for performance, security and routing.',
+        text: 'Essential cookies may be used by the hosting infrastructure for performance, security and routing. Optional Google Analytics cookies load only after you accept them using the controls on this page or the cookie banner. We store your choice in this browser for six months. Rejecting optional cookies does not stop you using the website. We do not use cross-site advertising cookies.',
       },
       {
         title: 'Campaign information',
