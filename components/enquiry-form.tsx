@@ -1,4 +1,5 @@
 'use client';
+import { trackSuccessfulEnquiry } from '@/lib/google-analytics';
 import { useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
@@ -103,6 +104,7 @@ export function EnquiryForm({
           'Delivery could not be confirmed. Please retry or contact Sim directly.',
         );
       setResult(json);
+      trackSuccessfulEnquiry();
       requestAnimationFrame(() => heading.current?.focus());
     } catch (err) {
       setError(

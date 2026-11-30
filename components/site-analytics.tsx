@@ -1,7 +1,12 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Analytics, type BeforeSendEvent } from '@vercel/analytics/next';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { getGoogleConsent, saveGoogleConsent, subscribeGoogleConsent, stopGoogleAnalytics, trackGooglePage } from '@/lib/google-analytics';
+import styles from './google-analytics.module.css';
 
 const preferenceKey = 'bcs-analytics-opt-out';
 const preferenceEvent = 'bcs-analytics-preference';
@@ -35,7 +40,7 @@ function filterAnalytics(event: BeforeSendEvent) {
 
 export function SiteAnalytics() {
   const enabled = useAnalyticsEnabled();
-  return enabled && <Analytics beforeSend={filterAnalytics} />;
+  return <>{enabled && <Analytics beforeSend={filterAnalytics} />}<GoogleAnalytics /></>;
 }
 
 export function AnalyticsPreference() {
@@ -54,6 +59,7 @@ export function AnalyticsPreference() {
   }
 
   return (
+    <>
     <section
       id="analytics-preference"
       aria-labelledby="analytics-preference-heading"
@@ -78,6 +84,77 @@ export function AnalyticsPreference() {
             ? 'Website analytics allowed in this browser.'
             : 'Website analytics off in this browser.'}
       </p>
+    </section>
+    <GoogleAnalyticsPreference />
+    </>
+  );
+}
+
+function useConsent() {
+  return useSyncExternalStore(
+    subscribeGoogleConsent, getGoogleConsent, () => 'pending' as const,
+  );
+}
+
+function ChoiceButtons() {
+  const [error, setError] = useState(false);
+  function choose(value: 'granted' | 'denied') {
+    try {
+      saveGoogleConsent(value);
+      setError(false);
+    } catch {
+      setError(true);
+    }
+  }
+  return (
+    <>
+      <div className={styles.actions}>
+        <button type="button" onClick={() => choose('granted')}>Accept analytics cookies</button>
+        <button type="button" onClick={() => choose('denied')}>Reject analytics cookies</button>
+      </div>
+      {error && <p role="alert">Your browser could not save your choice. Google Analytics remains off.</p>}
+    </>
+  );
+}
+
+export function GoogleAnalytics() {
+  const consent = useConsent();
+  const pathname = usePathname();
+  useEffect(() => {
+    if (consent === 'granted') trackGooglePage();
+    else stopGoogleAnalytics();
+  }, [consent, pathname]);
+
+  if (consent !== 'unset' || pathname === '/cookies') return null;
+  return (
+    <section className={styles.banner} aria-label="Analytics cookie choices">
+      <div>
+        <h2>Help us improve your visit</h2>
+        <p>With your permission, Google Analytics uses cookies to measure visits, pages viewed and sent enquiries.
+          We do not send your form answers or calculator figures.</p>
+        <Link href="/cookies">Cookies and analytics settings</Link>
+      </div>
+      <ChoiceButtons />
+    </section>
+  );
+}
+
+export function GoogleAnalyticsPreference() {
+  const consent = useConsent();
+  return (
+    <section className={styles.preference} aria-labelledby="google-analytics-heading">
+      <h2 id="google-analytics-heading">Optional Google Analytics cookies</h2>
+      <p>Google Analytics helps us understand visits, popular pages, referring websites and how many review requests are sent.
+        It loads only after you accept. Advertising features are off.</p>
+      <p>We remove query strings and fragments from page URLs and do not send names, contact details,
+        form answers or calculator figures. You can withdraw consent here at any time.</p>
+      <p>Google uses first-party cookies named _ga and _ga_75QSEDY16N. We set their lifetime to six months.
+        Your consent choice is saved on this browser for six months.</p>
+      <ChoiceButtons />
+      <p>{consent === 'granted' ? 'Google Analytics cookies accepted.' :
+        consent === 'pending' ? 'Checking your saved choice…' : 'Google Analytics cookies are off.'}</p>
+      <p>The website analytics switch above also overrides Google Analytics when switched off.</p>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google privacy policy</a>
     </section>
   );
 }
