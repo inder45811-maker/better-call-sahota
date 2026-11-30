@@ -1,0 +1,37 @@
+.banner {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+  z-index: 80;
+  background: #fff;
+  color: #251b17;
+  border: 1px solid #b69a64;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 2rem #251b1733;
+  max-height: 65vh;
+  overflow: auto;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.banner h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.banner p { margin: 0 0 0.75rem; color: #251b17; }
+.banner a, .preference a { text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.actions button {
+  background: #251b17;
+  color: #fff;
+  border: 1px solid #251b17;
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.actions button:focus-visible { outline: 3px solid #987641; outline-offset: 3px; }
+.preference { margin-top: 2rem; }
+@media (min-width: 769px) { .banner { bottom: 1rem; } }
