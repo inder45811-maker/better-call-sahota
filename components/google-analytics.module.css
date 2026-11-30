@@ -12,7 +12,7 @@
   border: 1px solid #b69a64;
   border-radius: 0.5rem;
   box-shadow: 0 0.5rem 2rem #251b1733;
-  max-height: 65vh;
+  max-height: min(65vh, calc(100dvh - 16rem));
   overflow: auto;
   font-size: 1rem;
   line-height: 1.5;
