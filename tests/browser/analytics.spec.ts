@@ -105,7 +105,7 @@ test('Google Analytics records only confirmed enquiries and excludes submitted d
   await page.getByLabel('Email address', { exact: true }).fill('private@example.com');
   await page.getByLabel(/Anything you’d like to add/).fill('Private financial details');
   await page.getByRole('button', { name: 'Request Your Financial & Estate Review', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('Delivery failed');
+  await expect(page.locator('form').getByRole('alert')).toContainText('Delivery failed');
   const events = () => page.evaluate(() => {
     const w = window as unknown as { dataLayer?: IArguments[] };
     return (w.dataLayer || []).map((command) => Array.from(command)).filter((command) => command[0] === 'event');
