@@ -76,7 +76,7 @@ test('service discovery links, useful guides and the social image are available 
     const html = await response.text();
     expect(html).toContain('What to bring to your initial review');
     expect(html).toContain('Related planning guides');
-    expect(html).toContain('datetime="2026-12-02"');
+    expect(html).toMatch(/<time\b[^>]*datetime="2026-12-02"/i);
     const links = Array.from(html.matchAll(/href="(\/[^"#?]*)"/g), (match) => match[1]);
     const validPaths = new Set(pageCatalog.map((entry) => '/' + entry.path));
     for (const link of links.filter((link) => !link.startsWith('/_next/') && !link.includes('.'))) {
