@@ -640,18 +640,19 @@ a.homepage-story:hover {
 }
 .homepage-service-links > a {
   padding: 24px;
-  color: inherit;
+  color: var(--home-paper);
   text-decoration: none;
-  border: 1px solid #d6d0c6;
+  border: 1px solid var(--home-border);
   border-radius: 12px;
-  background: #fff;
+  background: #2b1b17;
 }
 .homepage-service-links > a:hover,
 .homepage-service-links > a:focus-visible {
-  border-color: #171512;
+  border-color: var(--home-gold);
 }
-.homepage-service-links h3 { font-size: 1.15rem; margin: 0 0 10px; }
-.homepage-service-links p { margin: 0 0 18px; }
+.homepage-service-links h3 { color: var(--home-paper); font-size: 1.15rem; margin: 0 0 10px; }
+.homepage-service-links p { color: var(--home-muted); margin: 0 0 18px; }
+.homepage-service-links .homepage-story-link { color: var(--home-gold); }
 @media (max-width: 740px) {
   .homepage-service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
