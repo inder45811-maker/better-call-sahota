@@ -19,6 +19,15 @@ const scenarioCovers = {
 
 const pillarIcons = [ShieldCheck, TrendingUp, House];
 
+const priorityServices = [
+  { href: '/estate-planning/wills', title: 'Will writing & reviews', text: 'Plan who inherits and who will carry out your wishes.' },
+  { href: '/estate-planning/lasting-powers-of-attorney', title: 'Lasting powers of attorney', text: 'Consider who could help with financial and health decisions.' },
+  { href: '/estate-planning/trusts', title: 'Trust planning', text: 'Explore how assets could be managed for your family.' },
+  { href: '/estate-planning/inheritance-tax-planning', title: 'Inheritance tax planning', text: 'Understand your estate and the questions worth reviewing.' },
+  { href: '/financial-advice/life-assurance', title: 'Life insurance & protection', text: 'Review cover for the people who depend on you.' },
+  { href: '/property-finance/remortgages', title: 'Remortgage advice', text: 'Compare your options as your mortgage deal changes.' },
+];
+
 const reviewSteps = [
   {
     title: 'Tell me what’s changing',
@@ -60,9 +69,9 @@ export default function Home() {
               <em>One joined-up plan.</em>
             </h1>
             <p>
-              I’m Simran Sahota. I help you see how your home, finances and
-              plans for your family fit together, so you can decide what to do
-              first.
+              I’m Simran Sahota. I help families across the UK connect their
+              wills, trusts, protection and property plans, so you can decide
+              what needs attention first.
             </p>
             <Link
               href="#request-review"
@@ -313,6 +322,15 @@ export default function Home() {
               );
             })}
           </div>
+          <nav className="homepage-service-links" aria-label="Explore individual services">
+            {priorityServices.map((service) => (
+              <Link key={service.href} href={service.href}>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <span className="homepage-story-link">Explore this service</span>
+              </Link>
+            ))}
+          </nav>
           <div className="homepage-tools">
             <Link href="/family-wealth-check">
               <strong>Start My Family Wealth Check</strong>
