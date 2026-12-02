@@ -20,6 +20,7 @@ import { EnquiryForm } from '@/components/enquiry-form';
 import { IhtCalculator } from '@/components/iht-calculator';
 import { ContactLink } from '@/components/site-shell';
 import services from '@/lib/services.json';
+import { serviceGuides } from '@/lib/service-guides';
 import { pillars, site } from '@/lib/site';
 import { articles, stories } from '@/lib/editorial';
 import { legalPages } from '@/lib/legal';
@@ -126,6 +127,7 @@ function PageContent({ path }: { path: string }) {
     );
   if (service) {
     const category = pillars.find((p) => p.slug === service.pillar)!;
+    const guide = serviceGuides[service.slug];
     return (
       <main id="main">
         <PageIntro
@@ -156,9 +158,31 @@ function PageContent({ path }: { path: string }) {
                 ))}
               </div>
             </div>
+            {guide && (
+              <div className="service-guide">
+                {guide.sections.map((section) => (
+                  <section key={section.title}>
+                    <h2>{section.title}</h2>
+                    <p>{section.text}</p>
+                  </section>
+                ))}
+                <h2>What to bring to your initial review</h2>
+                <p>You do not need every document ready to get in touch. These details can help make the conversation more useful.</p>
+                <ul className="check-list">
+                  {guide.checklist.map((item) => <li key={item}><Check size={19} aria-hidden="true" /><span>{item}</span></li>)}
+                </ul>
+                <h2>Costs and next steps</h2>
+                <p>The initial Financial &amp; Estate Review is complimentary. If further work is appropriate, the provider, scope and fees will be explained and agreed in writing before you proceed.</p>
+                <nav aria-label="Related planning guides">
+                  <ul>
+                    {guide.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+                  </ul>
+                </nav>
+              </div>
+            )}
             <h2>Your questions, answered.</h2>
             <Faq items={service.faqs} />
-            <ContentSources sources={serviceAnswers[service.slug].sources} />
+            <ContentSources sources={serviceAnswers[service.slug].sources} updated={guide?.updated} />
             <div className="provider-note">
               <h3>Who provides this service?</h3>
               <p>
