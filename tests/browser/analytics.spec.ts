@@ -13,7 +13,8 @@ async function serveLocalBuild(page: Page) {
 
 test.afterEach(async ({ page }) => {
   if (page.url().startsWith(origin + '/')) {
-    // Stop new requests before waiting for any local asset fetches in flight.
+    // Let Next.js prefetches finish before discarding the routed document.
+    await page.waitForLoadState('networkidle');
     await page.goto('about:blank');
     await page.unrouteAll({ behavior: 'wait' });
   }
@@ -106,7 +107,10 @@ test('Google Analytics waits for consent, strips URL data, counts navigation onc
   await page.getByRole('link', { name: 'The Plan', exact: true }).first().click();
   await expect(page).toHaveURL(origin + '/the-plan');
   expect(pageviews(await commands())).toHaveLength(3);
+  // Reloading mid-prefetch can cancel the intercepted request during route.fetch.
+  await page.waitForLoadState('networkidle');
   await page.reload();
+  await page.waitForLoadState('networkidle');
   await expect(page.locator('#bcs-google-analytics')).toHaveCount(0);
   expect(googleRequests).toHaveLength(1);
 });

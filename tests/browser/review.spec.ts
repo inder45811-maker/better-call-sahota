@@ -4,6 +4,7 @@ test('the mobile family check gives prompts before collecting contact details an
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 780 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   let submitted: Record<string, unknown> | undefined;
   await page.route('**/api/enquiry', async (route) => {
     submitted = route.request().postDataJSON();
@@ -13,6 +14,7 @@ test('the mobile family check gives prompts before collecting contact details an
   });
 
   await page.goto('/?utm_source=instagram&utm_campaign=family');
+  await page.getByRole('button', { name: 'Reject analytics cookies' }).click();
   await page
     .getByRole('link', { name: 'Start My Family Wealth Check' })
     .click();
@@ -42,7 +44,8 @@ test('the mobile family check gives prompts before collecting contact details an
   await page.getByLabel(/How did you hear about me/).fill('A friend');
   const followUps = page.getByRole('checkbox', { name: /up to three reminders/ });
   await expect(followUps).not.toBeChecked();
-  await followUps.check();
+  await followUps.click();
+  await expect(followUps).toBeChecked();
   await page
     .getByRole('button', { name: 'Request Your Financial & Estate Review' })
     .click();
