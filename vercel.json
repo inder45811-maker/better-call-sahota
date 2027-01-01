@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "git": {
+    "deploymentEnabled": {
+      "review-booking-attribution-20270101": false
+    }
+  },
   "regions": [
     "lhr1"
   ]
