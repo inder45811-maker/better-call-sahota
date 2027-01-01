@@ -4,7 +4,6 @@ test('the mobile family check gives prompts before collecting contact details an
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 780 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
   let submitted: Record<string, unknown> | undefined;
   await page.route('**/api/enquiry', async (route) => {
     submitted = route.request().postDataJSON();
@@ -42,6 +41,8 @@ test('the mobile family check gives prompts before collecting contact details an
     .getByLabel('Email address', { exact: true })
     .fill('family@example.com');
   await page.getByLabel(/How did you hear about me/).fill('A friend');
+  const contactBar = page.getByRole('navigation', { name: 'Quick contact' });
+  await expect(contactBar).toBeHidden();
   const followUps = page.getByRole('checkbox', { name: /up to three reminders/ });
   await expect(followUps).not.toBeChecked();
   await followUps.click();
@@ -50,6 +51,7 @@ test('the mobile family check gives prompts before collecting contact details an
     .getByRole('button', { name: 'Request Your Financial & Estate Review' })
     .click();
   await expect(page.getByRole('status')).toContainText('family-test');
+  await expect(contactBar).toBeVisible();
   expect(submitted).toMatchObject({
     review: {
       audience: 'family',
