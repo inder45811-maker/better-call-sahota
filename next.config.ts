@@ -26,6 +26,18 @@ const nextConfig: NextConfig = {
         destination: '/book-review',
         permanent: true,
       },
+      {
+        source: '/book',
+        destination: '/book-review',
+        permanent: true,
+      },
+      {
+        // Some booking links end in U+2060, sometimes followed by U+FFFC.
+        // Match only these UTF-8 suffixes, including mixed-case percent escapes.
+        source: '/book-review(%[Ee]2%81%[Aa]0(?:%[Ee][Ff]%[Bb][Ff]%[Bb][Cc])?)',
+        destination: '/book-review',
+        permanent: true,
+      },
     ];
   },
 };

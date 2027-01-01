@@ -47,8 +47,45 @@ export function saveGoogleConsent(value: 'granted' | 'denied') {
 }
 
 function permittedHost() {
-  return ['bettercallsim.co.uk', 'www.bettercallsim.co.uk', 'localhost', '127.0.0.1']
-    .includes(window.location.hostname);
+  return ['https://bettercallsim.co.uk', 'https://www.bettercallsim.co.uk']
+    .includes(window.location.origin);
+}
+
+// These are public campaign labels. Never forward arbitrary query values, even
+// if a visitor has put them inside a UTM parameter.
+const campaignLabels = [
+  ['utm_source', 'campaign_source', ['facebook', 'instagram', 'tiktok', 'linkedin', 'whatsapp', 'newsletter', 'email', 'google', 'qr']],
+  ['utm_medium', 'campaign_medium', ['social', 'organic', 'email', 'referral', 'messaging', 'print', 'qr']],
+  ['utm_campaign', 'campaign_name', ['review', 'book_review', 'family', 'estate_planning', 'wills', 'trusts', 'iht', 'lpa', 'financial_advice', 'property_finance']],
+  ['utm_content', 'campaign_content', ['bio', 'profile', 'post', 'reel', 'story', 'signature', 'video', 'leaflet', 'link']],
+] as const;
+
+export function googleCampaign(search: string) {
+  const query = new URLSearchParams(search);
+  const fields: Record<string, string> = {};
+  for (const [param, field, labels] of campaignLabels) {
+    const values = query.getAll(param);
+    if (values.length !== 1) continue;
+    const label = labels.find((candidate) => candidate === values[0].toLowerCase());
+    if (label) fields[field] = label;
+  }
+  // Without a recognised source, leave browser referrer attribution alone.
+  return fields.campaign_source ? fields : {};
+}
+
+function landingCampaign() {
+  // The visitor may have opened cookie settings via client-side navigation.
+  // Read the original document URL only when consent has been granted.
+  try {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    if (navigation) {
+      const landing = new URL(navigation.name);
+      if (landing.origin === window.location.origin) return googleCampaign(landing.search);
+    }
+  } catch {
+    // Fall back to the current page when navigation timing is unavailable.
+  }
+  return googleCampaign(window.location.search);
 }
 
 function cleanReferrer() {
@@ -94,6 +131,7 @@ function prepareGoogleAnalytics() {
     target.gtag('consent', 'update', { analytics_storage: 'granted' });
     target.gtag('js', new Date());
     target.gtag('config', GOOGLE_MEASUREMENT_ID, {
+      ...landingCampaign(),
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,

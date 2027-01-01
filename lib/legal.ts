@@ -50,7 +50,7 @@ export const legalPages: Record<
       },
       {
         title: 'Campaign information',
-        text: 'When a link includes campaign information, we keep the first and most recent campaign labels in your browser tab for the session. If you submit a review request, we send those labels with it. Your answers to the Family Wealth Check stay on the page unless you choose to send a request.',
+        text: 'When a link includes campaign information, we keep the first and most recent campaign labels in your browser tab for the session. If you submit a review request, we send those labels with it. If you accept Google Analytics, we also send recognised campaign labels, such as the social network and link placement, to Google. Your answers to the Family Wealth Check stay on the page unless you choose to send a request.',
       },
       {
         title: 'Calculator privacy',

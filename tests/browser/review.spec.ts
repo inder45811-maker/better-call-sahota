@@ -13,6 +13,7 @@ test('the mobile family check gives prompts before collecting contact details an
   });
 
   await page.goto('/?utm_source=instagram&utm_campaign=family');
+  await page.getByRole('button', { name: 'Reject analytics cookies' }).click();
   await page
     .getByRole('link', { name: 'Start My Family Wealth Check' })
     .click();
@@ -40,13 +41,17 @@ test('the mobile family check gives prompts before collecting contact details an
     .getByLabel('Email address', { exact: true })
     .fill('family@example.com');
   await page.getByLabel(/How did you hear about me/).fill('A friend');
+  const contactBar = page.getByRole('navigation', { name: 'Quick contact' });
+  await expect(contactBar).toBeHidden();
   const followUps = page.getByRole('checkbox', { name: /up to three reminders/ });
   await expect(followUps).not.toBeChecked();
-  await followUps.check();
+  await followUps.click();
+  await expect(followUps).toBeChecked();
   await page
     .getByRole('button', { name: 'Request Your Financial & Estate Review' })
     .click();
   await expect(page.getByRole('status')).toContainText('family-test');
+  await expect(contactBar).toBeVisible();
   expect(submitted).toMatchObject({
     review: {
       audience: 'family',

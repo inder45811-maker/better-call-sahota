@@ -307,7 +307,9 @@ function PageContent({ path }: { path: string }) {
               <ContactLink type="whatsapp" />
             </div>
           </aside>
-          <EnquiryForm />
+          <div id="request-review" tabIndex={-1}>
+            <EnquiryForm />
+          </div>
         </section>
       </main>
     );

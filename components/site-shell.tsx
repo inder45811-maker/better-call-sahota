@@ -65,10 +65,14 @@ export function ContactLink({
     </a>
   );
 }
+function reviewDestination(pathname: string) {
+  return pathname === '/' || pathname === '/book-review' ? '#request-review' : '/book-review';
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const homepage = pathname === '/';
-  const reviewHref = homepage ? '#request-review' : '/book-review';
+  const reviewHref = reviewDestination(pathname);
   useEffect(() => {
     captureCampaign();
   }, [pathname]);
@@ -170,8 +174,9 @@ export function SiteHeader() {
   );
 }
 export function SiteFooter() {
-  const homepage = usePathname() === '/';
-  const reviewHref = homepage ? '#request-review' : '/book-review';
+  const pathname = usePathname();
+  const homepage = pathname === '/';
+  const reviewHref = reviewDestination(pathname);
   return (
     <>
       {!homepage && (
@@ -186,7 +191,7 @@ export function SiteFooter() {
               </h2>
             </div>
             <div>
-              <Link href="/book-review" className="button button-light">
+              <Link href={reviewHref} className="button button-light">
                 {REVIEW_CTA}
                 <ArrowUpRight size={18} />
               </Link>

@@ -146,6 +146,7 @@ export function GoogleAnalyticsPreference() {
       <h2 id="google-analytics-heading">Optional Google Analytics cookies</h2>
       <p>Google Analytics helps us understand visits, popular pages, referring websites and how many review requests are sent.
         It loads only after you accept. Advertising features are off.</p>
+      <p>We send recognised campaign labels, such as the social network and whether the link was in a profile or a post.</p>
       <p>We remove query strings and fragments from page URLs and do not send names, contact details,
         form answers or calculator figures. You can withdraw consent here at any time.</p>
       <p>Google uses first-party cookies named _ga and _ga_75QSEDY16N. We set their lifetime to six months.

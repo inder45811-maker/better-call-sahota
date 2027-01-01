@@ -2798,6 +2798,16 @@ h2 {
   }
 }
 @media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Keep the next field still and clear of the fixed bar while entering a request. */
+  html:has(.enquiry-form:focus-within) {
+    scroll-behavior: auto;
+  }
+  body:has(.enquiry-form:focus-within) .mobile-contact-bar {
+    display: none;
+  }
   body {
     padding-bottom: 61px;
   }
@@ -2935,7 +2945,7 @@ h2 {
     color: #25d366;
     flex-shrink: 0;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 410px) {
     .mobile-contact-bar {
       left: 8px;
       right: 8px;
@@ -2944,11 +2954,17 @@ h2 {
     }
     .mobile-contact-bar .mobile-bar-primary {
       font-size: 12px;
-      padding: 0 10px;
+      padding: 0 6px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .mobile-contact-bar .mobile-bar-primary svg {
+      display: none;
     }
     .mobile-contact-bar .mobile-bar-call,
     .mobile-contact-bar .mobile-bar-whatsapp {
-      padding: 0 9px;
+      padding: 0 6px;
       font-size: 11.5px;
     }
   }
