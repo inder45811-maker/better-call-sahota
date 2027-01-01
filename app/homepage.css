@@ -632,3 +632,30 @@ a.homepage-story:hover {
     grid-template-columns: 1fr;
   }
 }
+.homepage-service-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0;
+}
+.homepage-service-links > a {
+  padding: 24px;
+  color: var(--home-paper);
+  text-decoration: none;
+  border: 1px solid var(--home-border);
+  border-radius: 12px;
+  background: #2b1b17;
+}
+.homepage-service-links > a:hover,
+.homepage-service-links > a:focus-visible {
+  border-color: var(--home-gold);
+}
+.homepage-service-links h3 { color: var(--home-paper); font-size: 1.15rem; margin: 0 0 10px; }
+.homepage-service-links p { color: var(--home-muted); margin: 0 0 18px; }
+.homepage-service-links .homepage-story-link { color: var(--home-gold); }
+@media (max-width: 740px) {
+  .homepage-service-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .homepage-service-links { grid-template-columns: 1fr; }
+}

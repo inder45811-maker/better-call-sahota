@@ -11,6 +11,8 @@ import { SiteAnalytics } from '@/components/site-analytics';
 const googleVerification = [
   process.env.GOOGLE_SITE_VERIFICATION,
   process.env.GOOGLE_SITE_VERIFICATION_ADDITIONAL,
+  // Public ownership token for the owner's Search Console account.
+  'SycdKZldsRP551AxVCjtWLMfaVMqL15MqkXFcRTIyP8',
 ].filter((value): value is string => Boolean(value));
 
 export const metadata: Metadata = {

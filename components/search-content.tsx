@@ -23,7 +23,8 @@ export function QuickAnswer({ content }: { content: Answer }) {
     </section>
   );
 }
-export function ContentSources({ sources }: { sources: Source[] }) {
+export function ContentSources({ sources, updated = CONTENT_UPDATED }: { sources: Source[]; updated?: string }) {
+  const updatedLabel = updated === CONTENT_UPDATED ? CONTENT_UPDATED_LABEL : new Date(updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   return (
     <aside className="content-sources" aria-label="Sources and content information">
       <p>
@@ -39,7 +40,7 @@ export function ContentSources({ sources }: { sources: Source[] }) {
         ))}
       </ul>
       <p className="content-date">
-        Updated <time dateTime={CONTENT_UPDATED}>{CONTENT_UPDATED_LABEL}</time>. General
+        Updated <time dateTime={updated}>{updatedLabel}</time>. General
         information; individual advice and the applicable jurisdiction may differ.
       </p>
     </aside>

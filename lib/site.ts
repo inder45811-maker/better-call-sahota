@@ -6,7 +6,7 @@ export const site = {
   instagram: 'https://www.instagram.com/bettercallsimuk/',
   linkedin: 'https://www.linkedin.com/in/simran-sahota-cemap-a8683b354/',
   tiktok: 'https://www.tiktok.com/@bettercallsimuk',
-  origin: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
+  origin: (process.env.NEXT_PUBLIC_SITE_URL || 'https://bettercallsim.co.uk').replace(/\/$/, ''),
   preview: false,
   // Replace only with client-verified details. Do not add example numbers.
   phone: '+44 7711 902299',

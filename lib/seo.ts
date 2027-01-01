@@ -5,6 +5,7 @@ import { legalPages } from './legal';
 import { site, pillars, homeFaqs } from './site';
 import { CONTENT_UPDATED, serviceAnswers, hubAnswers } from './search-content';
 import { mayIndex } from './search-policy';
+import { serviceGuides } from './service-guides';
 
 type Page = {
   path: string;
@@ -107,7 +108,25 @@ const hubDescriptions: Record<string, string> = {
 };
 const searchServiceTitles: Record<string, string> = {
   wills: 'Will Writing & Will Reviews',
-  'lasting-powers-of-attorney': 'Lasting Powers of Attorney (LPAs)',
+  trusts: 'Family Trusts & Will Trust Planning',
+  'lasting-powers-of-attorney': 'Lasting Powers of Attorney in England & Wales',
+  'inheritance-tax-planning': 'Inheritance Tax Planning & Estate Reviews',
+  'bloodline-protection': 'Inheritance & Bloodline Protection Planning',
+  'business-succession': 'Business Succession & Estate Planning',
+  'care-planning': 'Later Life Care & Financial Planning',
+  investments: 'Investment Advice & Financial Planning',
+  pensions: 'Pension Reviews & Retirement Planning',
+  isas: 'ISA Advice & Savings Planning',
+  'investment-bonds': 'Investment Bond Advice & Planning',
+  'life-assurance': 'Life Insurance & Family Protection',
+  'income-protection': 'Income Protection Insurance Advice',
+  'business-protection': 'Business Protection & Key Person Insurance',
+  mortgages: 'Mortgage Advice for First Buyers & Home Movers',
+  remortgages: 'Remortgage Advice & Mortgage Deal Reviews',
+  'buy-to-let': 'Buy-to-Let Mortgage Advice',
+  bridging: 'Bridging Finance & Short-Term Property Loans',
+  'second-charges': 'Second Charge Mortgage Advice',
+  'equity-release': 'Equity Release & Later Life Mortgage Advice',
 };
 export const pageCatalog: Page[] = [
   ...fixed,
@@ -123,10 +142,10 @@ export const pageCatalog: Page[] = [
     path: s.pillar + '/' + s.slug,
     label: s.title,
     title: searchServiceTitles[s.slug] ?? s.title,
-    description: s.description,
+    description: serviceGuides[s.slug]?.description ?? s.description,
     kind: 'service' as const,
     parent: s.pillar,
-    updated: CONTENT_UPDATED,
+    updated: serviceGuides[s.slug]?.updated ?? CONTENT_UPDATED,
   })),
   ...articles.map((a) => ({
     path: 'insights/' + a.slug,
@@ -208,11 +227,12 @@ export function pageMetadata(path: string): Metadata {
       siteName: site.name,
       locale: 'en_GB',
       type: page.kind === 'article' ? 'article' : 'website',
+      images: [{ url: canonicalUrl('opengraph-image'), width: 1200, height: 630, alt: 'Better Call Sim — Financial and estate planning' }],
       ...(page.kind === 'article'
         ? { publishedTime: '2026-09-08', modifiedTime: page.updated }
         : {}),
     },
-    twitter: { card: 'summary', title, description: page.description },
+    twitter: { card: 'summary_large_image', title, description: page.description, images: [canonicalUrl('opengraph-image')] },
   };
 }
 export function siteStructuredData() {

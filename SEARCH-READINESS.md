@@ -1,33 +1,33 @@
-# Search, generative and answer engine readiness
+# Search readiness
 
-Implemented 9 September 2026. UK-wide positioning was requested by the owner. No street address, public office, opening hours or professional credentials have been assumed.
+Updated 2 December 2026. Better Call Sim retains its UK-wide positioning. No public office, street address, reviews or new qualifications have been assumed.
 
-## Across the site
+## Implemented
 
-- A single catalogue covers 43 canonical pages: home, hubs, all 20 services, adviser and contact pages, the review and calculator journeys, guides, hypothetical scenarios and policies. Each has a distinct title and description, a self-canonical URL and matching Open Graph/Twitter text metadata. No new social image was generated.
-- Organization and WebSite JSON-LD identify the brand, supplied telephone, Instagram profile and location. Page-specific WebPage, BreadcrumbList, Service, Article, collection and Person entities describe the visible content. Unknown regulated providers and credentials are omitted. Questions and answers match the visible FAQs; no ratings or client outcomes are invented.
-- Each service has a concise explanation and primary-source further reading. Hubs and the calculator explain scope in text. Article summaries, contents links, publisher and actual update dates make guides easier to navigate and assess. “Updated” is not presented as a qualified professional review.
-- Pages are rendered on the server and the main content pages are pre-rendered. FAQ answers remain in the initial HTML, with accessible expand/collapse controls. Structured data safely escapes script-closing text.
-- `/videos` redirects permanently to the combined insights page. The sitemap uses the canonical catalogue and only real content update dates. APIs retain noindex headers and private submissions never enter metadata, schema or sitemap entries.
+- Server-rendered, individually described canonical pages, with a catalogue-driven sitemap and structured data matching the visible content.
+- Clearer search titles across the 20 service pages. Wills, LPAs, trusts and inheritance-tax pages include practical preparation guides, related reading and separately dated substantive updates.
+- Six prominent homepage links to individual services, alongside the existing three service hubs, guides and calculator.
+- A 1200 × 630 branded social preview, Open Graph image metadata and large-image Twitter cards.
+- A production-domain fallback for canonical URLs. Explicit NEXT_PUBLIC_SITE_URL still supports development and testing.
+- A public Search Console verification token for the owner's signed-in account, preserving existing environment-provided verification tokens.
+- Existing consent-based analytics, enquiry delivery and calculators are unchanged.
 
-## Indexing and launch
+## Production and previews
 
-The review site deliberately remains **noindex** and disallows crawlers. Its sitemap is empty. The code is ready for discoverability after public launch; the private preview itself is not intended to rank or appear in AI answers.
+Production is indexable when site.preview is false and VERCEL_ENV is not preview. Vercel previews remain noindex. The sitemap and robots rules follow the same policy. Private API routes are excluded. Robots directives do not provide access control.
 
-Before launch, set the real `NEXT_PUBLIC_SITE_URL`, verify the factual business and regulatory information, connect the live services and change `site.preview` only after launch approval. Vercel preview deployments remain noindex even when the production site is live. Deployment protection provides access control; robots.txt does not.
+Search Console verification, sitemap submission and URL inspection require the deployed tag. A published verification tag alone does not mean verification succeeded, a sitemap was accepted or any page was indexed. Record the observed results after deployment.
 
-The live crawler policy allows public content for ordinary search crawlers and OAI-SearchBot and excludes `/api/`. Check any Vercel firewall or bot protection separately. No settings for model-training crawlers have been added or advertised as necessary for search visibility.
+## Measurement and next work
 
-Add owner-issued `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` values if HTML-tag verification is used, or verify the domain through DNS. Submit the live sitemap in Google Search Console and Bing Webmaster Tools and inspect representative URLs. Those accounts and domain ownership have not been verified by this implementation. A Google Business Profile and wider location claims need the actual business details and eligibility; A private residence does not establish a public walk-in office.
+Use Search Console to assess impressions, search queries, indexed pages and click-through rates. Use consented analytics to assess engaged visits and successful enquiries. The initial small visitor sample is not enough to judge which service converts best.
 
-There is no guaranteed ranking, featured answer or AI citation. Current Google guidance says SEO fundamentals remain relevant to generative results and that special AI files or schema are not required. Google retired FAQ rich results in May 2026; the visible Q&A and semantic Question/Answer data are not presented as eligibility for that retired feature. No `llms.txt`, hidden keyword blocks, fabricated citations, location doorway pages or “AI ranking” claims were added.
+Next priorities are to verify Google Business Profile eligibility and the real service-area details, obtain genuine customer reviews with permission, publish specific first-hand educational material, and earn relevant links from real professional relationships. Do not fabricate offices or clone near-identical town pages. Do not equate adding keywords with a ranking improvement.
 
-## Evidence and maintenance
+Keep legal and financial guidance under review. Existing illustrative scenarios are not evidence of actual client outcomes. Review dated tax assumptions before expanding them into new campaigns. Source links are educational reading, not an endorsement of this business.
 
-Browser checks inspect the server HTML of every canonical page for unique metadata, canonical URLs, structured-data validity, source text and FAQ availability. They also check preview indexing controls, sitemap coverage, redirects and 404 responses. Unit checks cover the index policy and JSON-LD escaping. Maintain source links and update dates when the underlying content changes. Add client-approved experience, case studies and video transcripts as those become available; technical metadata is not a substitute for them.
+## Validation
 
-Primary implementation references: [Google generative search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), [structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data), [Article](https://developers.google.com/search/docs/appearance/structured-data/article), [Organization](https://developers.google.com/search/docs/appearance/structured-data/organization), [Breadcrumb](https://developers.google.com/search/docs/appearance/structured-data/breadcrumb), [FAQ retirement](https://developers.google.com/search/updates), [OpenAI search crawler](https://developers.openai.com/api/docs/bots).
+The existing workflow runs TypeScript checks, unit tests, a production build and browser tests. Search checks cover every canonical page, unique titles/descriptions, structured data, sitemap coverage, redirects, missing pages, key service links and the actual PNG dimensions of the social preview. Browser layout checks cover desktop and mobile.
 
-## Simplified enquiry and PDF flow
-
-PDF reports are now generated in the browser without personal-data submission. Enquiries use direct email delivery, without database storage or a durable retry queue. Calendly links are disabled. Indexing remains disabled for review.
+References: [Google SEO guidance](https://developers.google.com/search/docs/fundamentals/seo-starter-guide), [canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [making a will](https://www.gov.uk/make-will), [LPAs](https://www.gov.uk/power-of-attorney), [trusts](https://www.gov.uk/trusts-taxes), [passing on a home](https://www.gov.uk/inheritance-tax/passing-on-home).
