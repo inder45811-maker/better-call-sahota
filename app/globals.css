@@ -2798,6 +2798,16 @@ h2 {
   }
 }
 @media (max-width: 760px) {
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Keep the next field still and clear of the fixed bar while entering a request. */
+  html:has(.enquiry-form:focus-within) {
+    scroll-behavior: auto;
+  }
+  body:has(.enquiry-form:focus-within) .mobile-contact-bar {
+    display: none;
+  }
   body {
     padding-bottom: 61px;
   }
