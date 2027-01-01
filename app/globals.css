@@ -2935,7 +2935,7 @@ h2 {
     color: #25d366;
     flex-shrink: 0;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 410px) {
     .mobile-contact-bar {
       left: 8px;
       right: 8px;
@@ -2944,11 +2944,17 @@ h2 {
     }
     .mobile-contact-bar .mobile-bar-primary {
       font-size: 12px;
-      padding: 0 10px;
+      padding: 0 6px;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .mobile-contact-bar .mobile-bar-primary svg {
+      display: none;
     }
     .mobile-contact-bar .mobile-bar-call,
     .mobile-contact-bar .mobile-bar-whatsapp {
-      padding: 0 9px;
+      padding: 0 6px;
       font-size: 11.5px;
     }
   }
